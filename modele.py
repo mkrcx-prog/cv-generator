@@ -8,14 +8,6 @@ Sortie     : ratelier.FCStd (s'ouvre dans FreeCAD GUI)
 import os
 import sys
 
-import FreeCAD as App
-import Part  # noqa: F401 — nécessaire pour activer les formes Part::Box
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pieces import PIECES
-
-OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ratelier.FCStd")
-
 # ---------------------------------------------------------------------------
 # Positionnement dans l'assemblage
 # Coordonnées (x, y, z) du coin avant-bas-gauche de chaque pièce, en mm.
@@ -44,28 +36,43 @@ DIMENSIONS_FREECAD = {
     "Fond":            {"Length": 764, "Width":   9, "Height": 800},
 }
 
-# ---------------------------------------------------------------------------
-# Construction du modèle
-# ---------------------------------------------------------------------------
-doc = App.newDocument("Ratelier")
 
-for p in PIECES:
-    nom_key = p.nom.replace(" ", "_")
-    obj = doc.addObject("Part::Box", nom_key)
-    obj.Label = p.nom
+def construire_document(doc, pieces, echelle=1):
+    """Ajoute toutes les pièces dans un document FreeCAD ouvert, à l'échelle donnée."""
+    import FreeCAD as App
+    import Part  # noqa: F401
 
-    dims = DIMENSIONS_FREECAD.get(
-        nom_key,
-        {"Length": p.longueur, "Width": p.largeur, "Height": p.epaisseur},
-    )
-    obj.Length = dims["Length"]
-    obj.Width  = dims["Width"]
-    obj.Height = dims["Height"]
+    for p in pieces:
+        nom_key = p.nom.replace(" ", "_")
+        obj = doc.addObject("Part::Box", nom_key)
+        obj.Label = p.nom
 
-    pos = POSITIONS.get(nom_key, (0, 0, 0))
-    obj.Placement = App.Placement(App.Vector(*pos), App.Rotation())
+        dims = DIMENSIONS_FREECAD.get(
+            nom_key,
+            {"Length": p.longueur, "Width": p.largeur, "Height": p.epaisseur},
+        )
+        obj.Length = dims["Length"] / echelle
+        obj.Width  = dims["Width"]  / echelle
+        obj.Height = dims["Height"] / echelle
 
-doc.recompute()
-doc.saveAs(OUTPUT)
-App.closeDocument("Ratelier")
-print(f"Modèle exporté : {OUTPUT}")
+        pos = POSITIONS.get(nom_key, (0, 0, 0))
+        obj.Placement = App.Placement(
+            App.Vector(pos[0] / echelle, pos[1] / echelle, pos[2] / echelle),
+            App.Rotation(),
+        )
+
+
+if os.path.abspath(sys.argv[-1]) == os.path.abspath(__file__):
+    import FreeCAD as App
+
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from pieces import PIECES
+
+    OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ratelier.FCStd")
+
+    doc = App.newDocument("Ratelier")
+    construire_document(doc, PIECES)
+    doc.recompute()
+    doc.saveAs(OUTPUT)
+    App.closeDocument(doc.Name)
+    print(f"Modèle exporté : {OUTPUT}")

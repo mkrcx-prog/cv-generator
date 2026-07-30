@@ -1,5 +1,6 @@
 ratelier.FCStd
 bom.csv
+prototype/
 __pycache__/
 *.pyc
 .pytest_cache/
