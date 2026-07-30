@@ -2,7 +2,9 @@ import os
 import sys
 
 import FreeCAD as App
-import Part  # noqa: F401 — requis pour initialiser le module Part dans FreeCAD
+
+# noqa: F401 — Part doit être importé pour que les objets Part::Box soient disponibles
+import Part
 
 OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ratelier.FCStd")
 

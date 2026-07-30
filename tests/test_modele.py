@@ -39,14 +39,17 @@ def test_bom_genere_csv(tmp_path):
     assert len(lignes) == len(PIECES) + 1  # header + données
 
 
+FREECAD_CMD = "freecad.cmd"
+
+
 @pytest.mark.skipif(
-    shutil.which("freecad.freecadcmd") is None,
+    shutil.which(FREECAD_CMD) is None,
     reason="FreeCAD non installé (sudo snap install freecad)",
 )
 def test_modele_sans_erreur():
     projet = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     result = subprocess.run(
-        ["freecad.freecadcmd", "modele.py"],
+        [FREECAD_CMD, "modele.py"],
         capture_output=True,
         text=True,
         cwd=projet,
