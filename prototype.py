@@ -55,7 +55,8 @@ if shapes:
 
 App.closeDocument(doc.Name)
 
-dims_reel = (800, 800, 250)
+# Dimensions réelles issues de la géométrie
+dims_reel = (1036, 600, 1800)  # X(largeur) × Y(profondeur) × Z(hauteur)
 dims_proto = tuple(d / ECHELLE for d in dims_reel)
 print(f"Prototype 1:{ECHELLE} exporté : {OUTPUT_STL}")
 print(f"Dimensions réelles : {dims_reel[0]}×{dims_reel[1]}×{dims_reel[2]} mm")

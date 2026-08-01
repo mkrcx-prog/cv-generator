@@ -6,23 +6,28 @@ from typing import List
 class Piece:
     nom: str
     matiere: str
-    longueur: float  # mm — dimension principale (pour la commande matière)
-    largeur: float   # mm — deuxième dimension
-    epaisseur: float # mm — troisième dimension (épaisseur pour les panneaux)
+    longueur: float  # mm — dimension principale (pour la commande)
+    largeur: float   # mm
+    epaisseur: float # mm
     quantite: int
 
 
-# Source de vérité du ratelier mural 2 planches (800 × 800 × 250mm)
-# Modifiez ces valeurs pour adapter le ratelier à vos besoins.
+# Ratelier mural 2 planches à voile — design triangulaire avec bras escamotables
+# Dimensions globales : 1036 × 600 × 1800 mm
 PIECES: List[Piece] = [
-    # Montants latéraux : 2 panneaux en contreplaqué vissés au mur
-    Piece("Montant_G",       "Contreplaqué 18mm", 800.0, 250.0, 18.0, 1),
-    Piece("Montant_D",       "Contreplaqué 18mm", 800.0, 250.0, 18.0, 1),
-    # Traverses horizontales : barres de pin 44×44mm reliant les deux montants
-    # Les planches à voile reposent sur ces traverses (avec mousse de protection)
-    Piece("Traverse_basse",  "Pin massif 44×44",  764.0,  44.0, 44.0, 1),
-    Piece("Traverse_milieu", "Pin massif 44×44",  764.0,  44.0, 44.0, 1),
-    Piece("Traverse_haute",  "Pin massif 44×44",  764.0,  44.0, 44.0, 1),
-    # Fond : panneau fin qui rigidifie l'ensemble et sert d'appui mural
-    Piece("Fond",            "Contreplaqué 9mm",  764.0, 800.0,  9.0, 1),
+    # Montants triangulaires (angle droit bas-mur)
+    # Couper dans un panneau 1800×600mm : triangle rectangle base=600, hauteur=1800
+    Piece("Montant_G",       "Contreplaqué 18mm",  1800.0, 600.0, 18.0, 1),
+    Piece("Montant_D",       "Contreplaqué 18mm",  1800.0, 600.0, 18.0, 1),
+    # Bras rotatifs (3 niveaux × 2 côtés)
+    # En position horizontale, les bras s'étendent vers le centre du ratelier
+    # En position escamotée, ils s'appuient contre le montant
+    Piece("Bras_G_bas",      "Pin massif 40×40",    300.0,  40.0, 40.0, 1),
+    Piece("Bras_G_milieu",   "Pin massif 40×40",    300.0,  40.0, 40.0, 1),
+    Piece("Bras_G_haut",     "Pin massif 40×40",    300.0,  40.0, 40.0, 1),
+    Piece("Bras_D_bas",      "Pin massif 40×40",    300.0,  40.0, 40.0, 1),
+    Piece("Bras_D_milieu",   "Pin massif 40×40",    300.0,  40.0, 40.0, 1),
+    Piece("Bras_D_haut",     "Pin massif 40×40",    300.0,  40.0, 40.0, 1),
+    # Axes de rotation (boulons + écrous papillon pour réglage sans outil)
+    Piece("Axe_rotation",    "Boulon M10 × 80mm",    80.0,  10.0, 10.0, 6),
 ]

@@ -2,64 +2,83 @@
 Génère le modèle 3D du ratelier dans FreeCAD.
 
 Lancement : freecad.cmd modele.py
-Sortie     : ratelier.FCStd (s'ouvre dans FreeCAD GUI)
+Sortie     : ratelier.FCStd
 """
 
 import os
 import sys
 
 # ---------------------------------------------------------------------------
-# Positionnement dans l'assemblage
-# Coordonnées (x, y, z) du coin avant-bas-gauche de chaque pièce, en mm.
-# Repère : X = largeur (gauche→droite), Y = profondeur (avant→arrière), Z = hauteur.
+# Géométrie de l'assemblage
+# Repère : X = gauche→droite, Y = avant→mur, Z = bas→haut
 # ---------------------------------------------------------------------------
-POSITIONS = {
-    "Montant_G":       (  0,   0,   0),
-    "Montant_D":       (782,   0,   0),
-    "Traverse_basse":  ( 18, 103,  80),
-    "Traverse_milieu": ( 18, 103, 380),
-    "Traverse_haute":  ( 18, 103, 650),
-    "Fond":            ( 18,   0,   0),
-}
-
-# ---------------------------------------------------------------------------
-# Dimensions FreeCAD (Length=X, Width=Y, Height=Z) pour chaque pièce.
-# Elles diffèrent parfois des champs longueur/largeur/epaisseur de pieces.py
-# car l'orientation dans l'assemblage peut tourner la pièce.
-# ---------------------------------------------------------------------------
-DIMENSIONS_FREECAD = {
-    "Montant_G":       {"Length":  18, "Width": 250, "Height": 800},
-    "Montant_D":       {"Length":  18, "Width": 250, "Height": 800},
-    "Traverse_basse":  {"Length": 764, "Width":  44, "Height":  44},
-    "Traverse_milieu": {"Length": 764, "Width":  44, "Height":  44},
-    "Traverse_haute":  {"Length": 764, "Width":  44, "Height":  44},
-    "Fond":            {"Length": 764, "Width":   9, "Height": 800},
+GEOMETRIE = {
+    # Montants triangulaires
+    # type="triangle" → prisme extrudé d'un triangle rectangle (angle droit bas-mur)
+    # Le triangle a ses sommets en (Y=0,Z=0), (Y=base,Z=0), (Y=base,Z=hauteur)
+    "Montant_G": {
+        "type": "triangle",
+        "pos": (0, 0, 0),
+        "base": 600, "hauteur": 1800, "ep": 18,
+    },
+    "Montant_D": {
+        "type": "triangle",
+        "pos": (1018, 0, 0),
+        "base": 600, "hauteur": 1800, "ep": 18,
+    },
+    # Bras rotatifs (en position horizontale)
+    # Attachés sur la face intérieure du montant, ils s'étendent vers le centre
+    # Y de fixation suit l'hypoténuse : à hauteur Z, Y_hpot = Z/3
+    "Bras_G_bas":    {"type": "box", "pos": (18,  140, 450), "L": 300, "W": 40, "H": 40},
+    "Bras_G_milieu": {"type": "box", "pos": (18,  290, 890), "L": 300, "W": 40, "H": 40},
+    "Bras_G_haut":   {"type": "box", "pos": (18,  440, 1340), "L": 300, "W": 40, "H": 40},
+    "Bras_D_bas":    {"type": "box", "pos": (718, 140, 450), "L": 300, "W": 40, "H": 40},
+    "Bras_D_milieu": {"type": "box", "pos": (718, 290, 890), "L": 300, "W": 40, "H": 40},
+    "Bras_D_haut":   {"type": "box", "pos": (718, 440, 1340), "L": 300, "W": 40, "H": 40},
+    # Axe_rotation : non modélisé (trop petit), présent dans la BOM uniquement
 }
 
 
 def construire_document(doc, pieces, echelle=1):
-    """Ajoute toutes les pièces dans un document FreeCAD ouvert, à l'échelle donnée."""
+    """Ajoute toutes les pièces modélisées dans un document FreeCAD ouvert."""
     import FreeCAD as App
     import Part  # noqa: F401
 
     for p in pieces:
-        nom_key = p.nom.replace(" ", "_")
-        obj = doc.addObject("Part::Box", nom_key)
-        obj.Label = p.nom
+        key = p.nom.replace(" ", "_")
+        geo = GEOMETRIE.get(key)
+        if geo is None:
+            continue
 
-        dims = DIMENSIONS_FREECAD.get(
-            nom_key,
-            {"Length": p.longueur, "Width": p.largeur, "Height": p.epaisseur},
-        )
-        obj.Length = dims["Length"] / echelle
-        obj.Width  = dims["Width"]  / echelle
-        obj.Height = dims["Height"] / echelle
+        s = echelle
+        px, py, pz = geo["pos"][0] / s, geo["pos"][1] / s, geo["pos"][2] / s
 
-        pos = POSITIONS.get(nom_key, (0, 0, 0))
-        obj.Placement = App.Placement(
-            App.Vector(pos[0] / echelle, pos[1] / echelle, pos[2] / echelle),
-            App.Rotation(),
-        )
+        if geo["type"] == "triangle":
+            base    = geo["base"] / s
+            hauteur = geo["hauteur"] / s
+            ep      = geo["ep"] / s
+            # Profil triangulaire dans le plan YZ, extrudé en X
+            pts = [
+                App.Vector(0, 0,    0),
+                App.Vector(0, base, 0),
+                App.Vector(0, base, hauteur),
+                App.Vector(0, 0,    0),
+            ]
+            wire  = Part.makePolygon(pts)
+            face  = Part.Face(wire)
+            solid = face.extrude(App.Vector(ep, 0, 0))
+            obj = doc.addObject("Part::Feature", key)
+            obj.Label = p.nom
+            obj.Shape = solid
+            obj.Placement = App.Placement(App.Vector(px, py, pz), App.Rotation())
+
+        elif geo["type"] == "box":
+            obj = doc.addObject("Part::Box", key)
+            obj.Label  = p.nom
+            obj.Length = geo["L"] / s
+            obj.Width  = geo["W"] / s
+            obj.Height = geo["H"] / s
+            obj.Placement = App.Placement(App.Vector(px, py, pz), App.Rotation())
 
 
 if os.path.abspath(sys.argv[-1]) == os.path.abspath(__file__):
@@ -69,7 +88,6 @@ if os.path.abspath(sys.argv[-1]) == os.path.abspath(__file__):
     from pieces import PIECES
 
     OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ratelier.FCStd")
-
     doc = App.newDocument("Ratelier")
     construire_document(doc, PIECES)
     doc.recompute()
