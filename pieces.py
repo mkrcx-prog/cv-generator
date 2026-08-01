@@ -6,28 +6,32 @@ from typing import List
 class Piece:
     nom: str
     matiere: str
-    longueur: float  # mm — dimension principale (pour la commande)
+    longueur: float  # mm
     largeur: float   # mm
     epaisseur: float # mm
     quantite: int
 
 
-# Ratelier mural 2 planches à voile — design triangulaire avec bras escamotables
-# Dimensions globales : 1036 × 600 × 1800 mm
+# Ratelier mural — cadres triangulaires en chevrons + bras escamotables
+# Dimensions globales : 1000 × 600 × 1800 mm
+# Chaque cadre triangulaire : 3 chevrons (vertical + base + diagonale)
 PIECES: List[Piece] = [
-    # Montants triangulaires (angle droit bas-mur)
-    # Couper dans un panneau 1800×600mm : triangle rectangle base=600, hauteur=1800
-    Piece("Montant_G",       "Contreplaqué 18mm",  1800.0, 600.0, 18.0, 1),
-    Piece("Montant_D",       "Contreplaqué 18mm",  1800.0, 600.0, 18.0, 1),
-    # Bras rotatifs (3 niveaux × 2 côtés)
-    # En position horizontale, les bras s'étendent vers le centre du ratelier
-    # En position escamotée, ils s'appuient contre le montant
-    Piece("Bras_G_bas",      "Pin massif 40×40",    300.0,  40.0, 40.0, 1),
-    Piece("Bras_G_milieu",   "Pin massif 40×40",    300.0,  40.0, 40.0, 1),
-    Piece("Bras_G_haut",     "Pin massif 40×40",    300.0,  40.0, 40.0, 1),
-    Piece("Bras_D_bas",      "Pin massif 40×40",    300.0,  40.0, 40.0, 1),
-    Piece("Bras_D_milieu",   "Pin massif 40×40",    300.0,  40.0, 40.0, 1),
-    Piece("Bras_D_haut",     "Pin massif 40×40",    300.0,  40.0, 40.0, 1),
-    # Axes de rotation (boulons + écrous papillon pour réglage sans outil)
-    Piece("Axe_rotation",    "Boulon M10 × 80mm",    80.0,  10.0, 10.0, 6),
+    # ── Cadre triangulaire gauche ─────────────────────────────────────────
+    Piece("Vertical_G",  "Chevron 45×45",  1800.0, 45.0, 45.0, 1),
+    Piece("Base_G",      "Chevron 45×45",   600.0, 45.0, 45.0, 1),
+    Piece("Diagonale_G", "Chevron 45×45",  1900.0, 45.0, 45.0, 1),  # couper à l'onglet (~1883mm)
+    # ── Cadre triangulaire droit ──────────────────────────────────────────
+    Piece("Vertical_D",  "Chevron 45×45",  1800.0, 45.0, 45.0, 1),
+    Piece("Base_D",      "Chevron 45×45",   600.0, 45.0, 45.0, 1),
+    Piece("Diagonale_D", "Chevron 45×45",  1900.0, 45.0, 45.0, 1),
+    # ── Bras rotatifs escamotables (3 niveaux × 2 côtés) ─────────────────
+    # Position horizontale dans le modèle / s'escamotent contre le cadre
+    Piece("Bras_G_bas",    "Chevron 40×40",  300.0, 40.0, 40.0, 1),
+    Piece("Bras_G_milieu", "Chevron 40×40",  300.0, 40.0, 40.0, 1),
+    Piece("Bras_G_haut",   "Chevron 40×40",  300.0, 40.0, 40.0, 1),
+    Piece("Bras_D_bas",    "Chevron 40×40",  300.0, 40.0, 40.0, 1),
+    Piece("Bras_D_milieu", "Chevron 40×40",  300.0, 40.0, 40.0, 1),
+    Piece("Bras_D_haut",   "Chevron 40×40",  300.0, 40.0, 40.0, 1),
+    # ── Quincaillerie ─────────────────────────────────────────────────────
+    Piece("Axe_rotation",  "Boulon M10 × 80mm + écrou papillon", 80.0, 10.0, 10.0, 6),
 ]
