@@ -12,26 +12,34 @@ class Piece:
     quantite: int
 
 
-# Ratelier mural — cadres triangulaires en chevrons + bras escamotables
-# Dimensions globales : 1000 × 600 × 1800 mm
-# Chaque cadre triangulaire : 3 chevrons (vertical + base + diagonale)
+# Ratelier mural — design final
+#
+# Vue de côté :              Vue de dessus (1 niveau) :
+#
+#  C                          [MONTANT G]              [MONTANT D]
+#  │╲                         │ Bras_G │←── Traverse ──→│ Bras_D │
+#  │  ╲  hyp.                 │        │                 │        │
+#  │    ╲                     └────────┘ (vers l'avant) └────────┘
+#  B──────A
+# (mur) (avant)
+#
+# L'ensemble Bras_G + Bras_D + Traverse est escamotable (pivote vers le haut).
+# Les planches sont posées à plat sur les bras G et D.
 PIECES: List[Piece] = [
-    # ── Cadre triangulaire gauche ─────────────────────────────────────────
-    Piece("Vertical_G",  "Chevron 45×45",  1800.0, 45.0, 45.0, 1),
-    Piece("Base_G",      "Chevron 45×45",   600.0, 45.0, 45.0, 1),
-    Piece("Diagonale_G", "Chevron 45×45",  1900.0, 45.0, 45.0, 1),  # couper à l'onglet (~1883mm)
-    # ── Cadre triangulaire droit ──────────────────────────────────────────
-    Piece("Vertical_D",  "Chevron 45×45",  1800.0, 45.0, 45.0, 1),
-    Piece("Base_D",      "Chevron 45×45",   600.0, 45.0, 45.0, 1),
-    Piece("Diagonale_D", "Chevron 45×45",  1900.0, 45.0, 45.0, 1),
-    # ── Bras rotatifs escamotables (3 niveaux × 2 côtés) ─────────────────
-    # Position horizontale dans le modèle / s'escamotent contre le cadre
-    Piece("Bras_G_bas",    "Chevron 40×40",  300.0, 40.0, 40.0, 1),
-    Piece("Bras_G_milieu", "Chevron 40×40",  300.0, 40.0, 40.0, 1),
-    Piece("Bras_G_haut",   "Chevron 40×40",  300.0, 40.0, 40.0, 1),
-    Piece("Bras_D_bas",    "Chevron 40×40",  300.0, 40.0, 40.0, 1),
-    Piece("Bras_D_milieu", "Chevron 40×40",  300.0, 40.0, 40.0, 1),
-    Piece("Bras_D_haut",   "Chevron 40×40",  300.0, 40.0, 40.0, 1),
+    # ── Montants triangulaires : 3 chevrons par côté ──────────────────────
+    Piece("Vertical_G",   "Chevron 45×45", 1800.0, 45.0, 45.0, 1),
+    Piece("Base_G",       "Chevron 45×45",  600.0, 45.0, 45.0, 1),
+    Piece("Hyp_G",        "Chevron 45×45", 1900.0, 45.0, 45.0, 1),  # ~1883mm à l'onglet
+    Piece("Vertical_D",   "Chevron 45×45", 1800.0, 45.0, 45.0, 1),
+    Piece("Base_D",       "Chevron 45×45",  600.0, 45.0, 45.0, 1),
+    Piece("Hyp_D",        "Chevron 45×45", 1900.0, 45.0, 45.0, 1),
+    # ── Bras escamotables (fixés aux montants, pivotants vers l'avant) ───
+    # 2 bras par niveau × 3 niveaux = 6 bras
+    # Les planches reposent sur les bras G et D
+    Piece("Bras",         "Chevron 60×45",  500.0, 60.0, 45.0, 6),
+    # ── Traverses (solidarisent Bras_G et Bras_D, 1 par niveau) ─────────
+    # longueur = 1000 - 2×60 = 880mm (entre les deux bras)
+    Piece("Traverse",     "Tasseau 30×30",  880.0, 30.0, 30.0, 6),
     # ── Quincaillerie ─────────────────────────────────────────────────────
-    Piece("Axe_rotation",  "Boulon M10 × 80mm + écrou papillon", 80.0, 10.0, 10.0, 6),
+    Piece("Axe_bras",    "Boulon M8 × 60mm + écrou papillon", 60.0, 8.0, 8.0, 6),
 ]
