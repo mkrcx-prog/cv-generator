@@ -1,0 +1,138 @@
+{
+  "profile": {
+    "name": "Michael Richeux",
+    "email": "",
+    "phone": "",
+    "linkedin": "https://www.linkedin.com/in/michael-richeux",
+    "github": "",
+    "summary": "Ingénieur, Chef de projets industriel, multilingue (Francais, Espagnol et Anglais)  expérimenté dans divers secteurs d'activité: - Secteur Aéronautique - Secteur Naval - Secteur Automobile business data analyst et développeur ETL autodidacte."
+  },
+  "experiences": [
+    {
+      "id": "fbd81480",
+      "type": "job",
+      "title": "Chef de Projet, Responsable ligne de produits Airbus Helicopters",
+      "organization": "Technoplus Industries SAS",
+      "location": "Les Pennes-Mirabeau, Provence-Alpes-Côte d'Azur, France",
+      "start_date": "06/2024",
+      "end_date": "",
+      "description": "Chef de projet, Gestion Client, Gestions Achats et fournisseurs, Gestion Equipe",
+      "technologies": [],
+      "achievements": []
+    },
+    {
+      "id": "d790168b",
+      "type": "job",
+      "title": "Ingénieur Data / Chef de projets",
+      "organization": "LGM",
+      "location": "Aix-en-Provence, Provence-Alpes-Côte d’Azur, France",
+      "start_date": "09/2021",
+      "end_date": "06/2024",
+      "description": "Data management ILS NHI, Développement d'application, Organisation d'une équipe de 3 personnes",
+      "technologies": [
+        "Python",
+        "ETL"
+      ],
+      "achievements": []
+    },
+    {
+      "id": "ba64d2f1",
+      "type": "job",
+      "title": "Chef de projet: Contrat support TMA pour logiciel de GMAO",
+      "organization": "",
+      "location": "Région de Aix-En-Provence, France",
+      "start_date": "03/2018",
+      "end_date": "06/2024",
+      "description": "Organisation d'une équipe de 4 personnes, TMA sur le logiciel de GMAO AMOS",
+      "technologies": [],
+      "achievements": [
+        "Croissance d'activité constante depuis la prise de responsabilité"
+      ]
+    },
+    {
+      "id": "477f817d",
+      "type": "job",
+      "title": "Ingénieur Offres Support",
+      "organization": "",
+      "location": "Aix en Provence",
+      "start_date": "04/2017",
+      "end_date": "11/2022",
+      "description": "Conception, développement et maintenance de l'outil PaLiMa",
+      "technologies": [
+        "Access",
+        "Excel",
+        "VBA"
+      ],
+      "achievements": []
+    },
+    {
+      "id": "1a4bf900",
+      "type": "job",
+      "title": "Ingénieur chef de projets SLI (Soutien Logistique Intégré)",
+      "organization": "",
+      "location": "Région de Aix-En-Provence, France",
+      "start_date": "03/2013",
+      "end_date": "04/2017",
+      "description": "Chef de projet, organisation de l'équipe LGM, Analyses de cohérence des bases de données support",
+      "technologies": [
+        "Sharepoint",
+        "Access",
+        "Excel",
+        "vba"
+      ],
+      "achievements": []
+    },
+    {
+      "id": "08cf14d4",
+      "type": "job",
+      "title": "Ingénieur de Production et de Projets Navals",
+      "organization": "AISTER - AISLAMIENTOS TÉRMICOS DE GALICIA SA",
+      "location": "Vigo y alrededores, España",
+      "start_date": "06/2008",
+      "end_date": "03/2013",
+      "description": "Planification de la charge de travail, Supervision de l'avancement des projets",
+      "technologies": [
+        "Catia V5",
+        "FORAN",
+        "AutoCAD"
+      ],
+      "achievements": []
+    },
+    {
+      "id": "deb3e4bd",
+      "type": "job",
+      "title": "Ingénieur projets",
+      "organization": "Bertrandt AG",
+      "location": "París y alrededores, Francia",
+      "start_date": "07/2007",
+      "end_date": "06/2008",
+      "description": "Supervision et organisation des activités de l'équipe, Réalisation de calculs de couple de serrage d'assemblages vissés",
+      "technologies": [],
+      "achievements": []
+    },
+    {
+      "id": "054682be",
+      "type": "education",
+      "title": "Master's degree, Industrial Engineering",
+      "organization": "SIGMA Clermont",
+      "location": "",
+      "start_date": "2003",
+      "end_date": "2007",
+      "description": "",
+      "technologies": [],
+      "achievements": []
+    },
+    {
+      "id": "bb859fcb",
+      "type": "education",
+      "title": "Programme Erasmus: Projet sur l'étude d'un procédé de déformation des aciers, l'“Incremental forming”",
+      "organization": "Universidade de Vigo",
+      "location": "",
+      "start_date": "2006",
+      "end_date": "2006",
+      "description": "",
+      "technologies": [],
+      "achievements": []
+    }
+  ]
+}

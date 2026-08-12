@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #1a56db;
+      --accent-light: #e8f0fe;
+      --dark: #111827;
+      --mid: #374151;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --sidebar-bg: #0f172a;
+      --sidebar-text: #e2e8f0;
+      --sidebar-muted: #94a3b8;
+      --tag-bg: #dbeafe;
+      --tag-color: #1e40af;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      background: #f3f4f6;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 32px auto;
+      background: white;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.12);
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 1120px;
+    }
+
+    /* ── SIDEBAR ─────────────────────────────────────────── */
+    .sidebar {
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      padding: 40px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2em;
+      color: white;
+      font-weight: 700;
+      margin: 0 auto 8px;
+      border: 3px solid rgba(255,255,255,0.15);
+    }
+
+    .sidebar-name {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.15em;
+      letter-spacing: 0.02em;
+      color: white;
+    }
+
+    .sidebar-title {
+      text-align: center;
+      color: var(--accent);
+      font-size: 0.82em;
+      font-weight: 500;
+      margin-top: 4px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.7em;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--sidebar-muted);
+      font-size: 0.82em;
+      margin-bottom: 8px;
+      word-break: break-all;
+    }
+
+    .contact-item i {
+      color: var(--accent);
+      width: 14px;
+      flex-shrink: 0;
+    }
+
+    .contact-item a { color: inherit; text-decoration: none; }
+    .contact-item a:hover { color: var(--sidebar-text); }
+
+    /* Compétences */
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .skill-tag {
+      background: rgba(26, 86, 219, 0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(26, 86, 219, 0.4);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.75em;
+      font-weight: 500;
+    }
+
+    /* Formations sidebar */
+    .edu-item { margin-bottom: 14px; }
+
+    .edu-school {
+      font-weight: 600;
+      font-size: 0.85em;
+      color: var(--sidebar-text);
+    }
+
+    .edu-degree {
+      font-size: 0.78em;
+      color: var(--sidebar-muted);
+      margin-top: 2px;
+    }
+
+    .edu-date {
+      font-size: 0.72em;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    /* Langues */
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .lang-name { font-size: 0.82em; color: var(--sidebar-text); }
+
+    .lang-dots { display: flex; gap: 3px; }
+
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+    }
+
+    .dot.filled { background: var(--accent); }
+
+    /* ── MAIN ────────────────────────────────────────────── */
+    .main { padding: 40px 40px 40px 36px; }
+
+    /* Header */
+    .header { margin-bottom: 28px; }
+
+    .header-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2em;
+      color: var(--dark);
+      line-height: 1.1;
+    }
+
+    .header-job {
+      font-size: 1em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .divider {
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin: 16px 0 20px;
+      border-radius: 2px;
+    }
+
+    /* Résumé */
+    .summary {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88em;
+      color: var(--mid);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    /* Sections */
+    .section { margin-bottom: 28px; }
+
+    .section-title {
+      font-size: 0.72em;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Expérience */
+    .exp-item { margin-bottom: 20px; position: relative; padding-left: 20px; }
+
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .exp-item::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 18px;
+      bottom: -14px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .exp-item:last-child::after { display: none; }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .exp-left { flex: 1; }
+
+    .exp-title {
+      font-weight: 700;
+      font-size: 0.95em;
+      color: var(--dark);
+    }
+
+    .exp-company {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .company-logo {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      object-fit: contain;
+      background: #f3f4f6;
+    }
+
+    .company-initials {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.6em;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .exp-org { font-size: 0.82em; color: var(--mid); font-weight: 500; }
+    .exp-loc { font-size: 0.78em; color: var(--muted); }
+
+    .exp-badge {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.72em;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .exp-desc {
+      font-size: 0.83em;
+      color: var(--mid);
+      margin-top: 8px;
+      line-height: 1.65;
+    }
+
+    .exp-achievements {
+      margin-top: 8px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .exp-achievements li {
+      font-size: 0.82em;
+      color: var(--mid);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .exp-achievements li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .exp-techs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .tech-tag {
+      background: #f3f4f6;
+      color: var(--mid);
+      font-size: 0.7em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* Accroche lettre */
+    .cover-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 24px;
+    }
+
+    .cover-box-title {
+      font-size: 0.72em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .cover-box p {
+      font-size: 0.83em;
+      color: var(--mid);
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    @media print {
+      body { background: white; }
+      .page { margin: 0; box-shadow: none; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── SIDEBAR ─────────────────────────────────────────── -->
+  <aside class="sidebar">
+
+    <!-- Avatar + nom -->
+    <div>
+      <div class="avatar">{{ (profile.name or '?')[:2].upper() }}</div>
+      <div class="sidebar-name">{{ profile.name }}</div>
+      {% if job %}
+      <div class="sidebar-title">{{ job.title }}</div>
+      {% endif %}
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <div class="sidebar-section-title">Contact</div>
+      {% if profile.email %}
+      <div class="contact-item"><i class="fa fa-envelope"></i> <a href="mailto:{{ profile.email }}">{{ profile.email }}</a></div>
+      {% endif %}
+      {% if profile.phone %}
+      <div class="contact-item"><i class="fa fa-phone"></i> {{ profile.phone }}</div>
+      {% endif %}
+      {% if profile.linkedin %}
+      <div class="contact-item"><i class="fab fa-linkedin"></i> <a href="{{ profile.linkedin }}" target="_blank">LinkedIn</a></div>
+      {% endif %}
+      {% if profile.github %}
+      <div class="contact-item"><i class="fab fa-github"></i> <a href="{{ profile.github }}" target="_blank">GitHub</a></div>
+      {% endif %}
+    </div>
+
+    <!-- Compétences clés -->
+    {% if cv.skills_highlight %}
+    <div>
+      <div class="sidebar-section-title">Compétences clés</div>
+      <div class="skills-wrap">
+        {% for skill in cv.skills_highlight %}
+        <span class="skill-tag">{{ skill }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Formations -->
+    {% set educations = cv.experiences | selectattr('type', 'equalto', 'education') | list %}
+    {% if not educations %}
+      {% set educations = cv.experiences | selectattr('organization', 'defined') | list %}
+    {% endif %}
+    {% set edu_list = [] %}
+    {% for e in cv.experiences %}
+      {% if e.type == 'education' or (e.start_date and not e.description and not e.achievements) %}
+        {% if edu_list.append(e) %}{% endif %}
+      {% endif %}
+    {% endfor %}
+    {% if edu_list %}
+    <div>
+      <div class="sidebar-section-title">Formation</div>
+      {% for e in edu_list %}
+      <div class="edu-item">
+        <div class="edu-school">{{ e.organization }}</div>
+        <div class="edu-degree">{{ e.title }}</div>
+        {% if e.start_date %}
+        <div class="edu-date"><i class="fa fa-calendar-alt" style="font-size:0.8em;margin-right:4px;"></i>{{ e.start_date }}{% if e.end_date %} — {{ e.end_date }}{% endif %}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Toutes les techs combinées -->
+    {% set all_techs = [] %}
+    {% for e in cv.experiences %}
+      {% for t in e.technologies %}
+        {% if t not in all_techs %}{% if all_techs.append(t) %}{% endif %}{% endif %}
+      {% endfor %}
+    {% endfor %}
+    {% if all_techs %}
+    <div>
+      <div class="sidebar-section-title">Stack technique</div>
+      <div class="skills-wrap">
+        {% for t in all_techs[:20] %}
+        <span class="skill-tag">{{ t }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+  </aside>
+
+  <!-- ── MAIN ────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-name">{{ profile.name }}</div>
+      {% if job %}<div class="header-job">{{ job.title }}{% if job.company %} · {{ job.company }}{% endif %}</div>{% endif %}
+      <div class="divider"></div>
+    </div>
+
+    <!-- Résumé -->
+    {% if cv.summary %}
+    <div class="summary">{{ cv.summary }}</div>
+    {% endif %}
+
+    <!-- Expériences -->
+    {% set jobs = [] %}
+    {% for e in cv.experiences %}
+      {% if e.type == 'job' or e.type == 'project' %}
+        {% if jobs.append(e) %}{% endif %}
+      {% endif %}
+    {% endfor %}
+
+    {% if jobs %}
+    <div class="section">
+      <div class="section-title"><i class="fa fa-briefcase"></i> Expériences professionnelles</div>
+      {% for exp in jobs %}
+      <div class="exp-item">
+        <div class="exp-header">
+          <div class="exp-left">
+            <div class="exp-title">{{ exp.title }}</div>
+            <div class="exp-company">
+              <div class="company-initials">{{ (exp.organization or '?')[:2].upper() }}</div>
+              <span class="exp-org">{{ exp.organization }}</span>
+              {% if exp.location %}<span class="exp-loc">· {{ exp.location }}</span>{% endif %}
+            </div>
+          </div>
+          {% if exp.start_date %}
+          <div class="exp-badge">
+            {{ exp.start_date }}{% if exp.end_date %} → {{ exp.end_date }}{% else %} → Présent{% endif %}
+          </div>
+          {% endif %}
+        </div>
+        {% if exp.description %}
+        <div class="exp-desc">{{ exp.description }}</div>
+        {% endif %}
+        {% if exp.achievements %}
+        <ul class="exp-achievements">
+          {% for a in exp.achievements %}<li>{{ a }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% if exp.technologies %}
+        <div class="exp-techs">
+          {% for t in exp.technologies %}<span class="tech-tag">{{ t }}</span>{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Accroche lettre de motivation -->
+    {% if cv.cover_note %}
+    <div class="cover-box">
+      <div class="cover-box-title"><i class="fa fa-pen-nib"></i> &nbsp;Accroche · Lettre de motivation</div>
+      <p>{{ cv.cover_note }}</p>
+    </div>
+    {% endif %}
+
+  </main>
+</div>
+</body>
+</html>
